@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import pathlib
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 
 
 @contextmanager
-def create_config(filename: str) -> Iterator[None]:
+def create_config(filename: str) -> Generator[None, None, None]:
     try:
         yield None
     finally:

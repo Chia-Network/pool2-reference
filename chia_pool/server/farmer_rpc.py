@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import pathlib
 import ssl
-from collections.abc import AsyncIterator, Callable, Coroutine
+from collections.abc import AsyncGenerator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from types import NoneType
 from typing import Any, get_type_hints
@@ -82,7 +82,7 @@ class FarmerRPCServer:
         service: Service,
         token_sk: bytes32,
         root_path: pathlib.Path,
-    ) -> AsyncIterator[Self]:
+    ) -> AsyncGenerator[Self, None]:
         self = cls()
         config = canonical_load_config(
             root_path=root_path, config_filename=CONFIG_FILE_NAME, schema_validation=ConfigSchema(), config_type=Config

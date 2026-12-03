@@ -4,7 +4,7 @@ import logging
 import pathlib
 from asyncio import sleep
 from asyncio.tasks import Task, create_task
-from collections.abc import AsyncIterator, Callable, Coroutine
+from collections.abc import AsyncGenerator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -45,7 +45,7 @@ class PoolServer:
         *,
         service: Service,
         root_path: pathlib.Path,
-    ) -> AsyncIterator[None]:
+    ) -> AsyncGenerator[None, None]:
         self = cls()
         config = canonical_load_config(
             root_path=root_path, config_filename=CONFIG_FILE_NAME, schema_validation=ConfigSchema(), config_type=Config

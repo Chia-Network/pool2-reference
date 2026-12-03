@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import contextlib
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from pathlib import Path
 
 from chia.util.db_wrapper import DBWrapper2
@@ -33,7 +33,7 @@ class Store:
 
     @classmethod
     @contextlib.asynccontextmanager
-    async def create(cls, root_path: Path) -> AsyncIterator[Self]:
+    async def create(cls, root_path: Path) -> AsyncGenerator[Self, None]:
         store = cls()
         config = canonical_load_config(
             root_path=root_path, config_filename=CONFIG_FILE_NAME, schema_validation=ConfigSchema(), config_type=Config
@@ -141,7 +141,7 @@ class Store:
             if start is not None:
                 supplied_args.append(start)
             cursor = await conn.execute(
-                "SELECT launcher_id FROM farmers ORDER BY launcher_id ASC"  # noqa: S608
+                "SELECT launcher_id FROM farmers ORDER BY launcher_id ASC"  # ruff: ignore[hardcoded-sql-expression]
                 + (" LIMIT ?" if count is not None else "")
                 + (" OFFSET ?" if start is not None else ""),
                 tuple(supplied_args),
@@ -213,7 +213,7 @@ class Store:
 
         async with self.db_wrapper.reader() as conn:
             cursor = await conn.execute(
-                "SELECT * from partials WHERE launcher_id = ?"  # noqa: S608
+                "SELECT * from partials WHERE launcher_id = ?"  # ruff: ignore[hardcoded-sql-expression]
                 + (" AND confirmed = TRUE" if confirmed else " AND confirmed = FALSE")
                 + (" AND timestamp >= ?" if since is not None else "")
                 + (" AND timestamp < ?" if before is not None else "")
@@ -294,7 +294,7 @@ class Store:
             return
         async with self.db_wrapper.writer_maybe_transaction() as conn:
             await conn.execute(
-                f"UPDATE claims SET paid = TRUE WHERE timestamp IN ({','.join(['?'] * len(timestamps))})",  # noqa: S608
+                f"UPDATE claims SET paid = TRUE WHERE timestamp IN ({','.join(['?'] * len(timestamps))})",  # ruff: ignore[hardcoded-sql-expression]
                 tuple(timestamps),
             )
 

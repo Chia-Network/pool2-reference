@@ -3,7 +3,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, PropertyMock, patch
 
 import pytest
-from chia._tests.environments.wallet import WalletStateTransition, WalletTestFramework  # noqa: PLC2701
+from chia._tests.environments.wallet import WalletStateTransition, WalletTestFramework  # ruff: ignore[import-private-name]
 from chia.pools.plotnft_drivers import RewardPuzzle
 from chia.pools.pool_wallet_info import NewPoolWalletInitialTargetState, PoolSingletonState
 from chia.types.blockchain_format.program import Program
