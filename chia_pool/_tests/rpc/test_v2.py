@@ -181,7 +181,7 @@ async def test_v2_rpc(
     )
     assert isinstance(put_farmer_response, pool_protocol.PutFarmerResponse)
     get_farmer_response = await chia_pool.farmer_rpc.v2.get_farmer(
-        pool_protocol.GetFarmerRequest(
+        pool_protocol.GetFarmerRequestV2(
             launcher_id=bytes32.zeros,
             authentication_token=uint64(0),
             authentication_token_v2=login_response.authentication_token,
@@ -251,7 +251,7 @@ async def test_v2_rpc(
     current_time.return_value += 60
     with pytest.raises(FarmerRPCError):
         await chia_pool.farmer_rpc.v2.get_farmer(
-            pool_protocol.GetFarmerRequest(
+            pool_protocol.GetFarmerRequestV2(
                 launcher_id=bytes32.zeros,
                 authentication_token=uint64(0),
                 authentication_token_v2=login_response.authentication_token,

@@ -69,7 +69,7 @@ async def get_auth(
 
 
 async def get_farmer(
-    request: pool_protocol.GetFarmerRequest, service: Service, config: ServerConfig, token_sk: bytes32
+    request: pool_protocol.GetFarmerRequestV2, service: Service, config: ServerConfig, token_sk: bytes32
 ) -> pool_protocol.GetFarmerResponse:
     """
     This endpoint requires an authentication token.
@@ -450,7 +450,7 @@ METADATA = [
     APIEndpointMetadata(
         endpoint_name="farmer",
         request_type="GET",
-        request=pool_protocol.GetFarmerRequest,
+        request=pool_protocol.GetFarmerRequestV2,
         response=pool_protocol.GetFarmerResponse,
         handler=get_farmer,
     ),
