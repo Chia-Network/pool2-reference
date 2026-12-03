@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
 import pathlib
 import tempfile
 from collections.abc import Iterator
@@ -28,8 +29,15 @@ from chia_pool._tests.wallet.conftest import *  # ruff: ignore[undefined-local-w
 
 @pytest.fixture(autouse=True)  # ruff: ignore[pytest-fixture-autouse]
 def _isolated_filesystem() -> Iterator[None]:
-    with tempfile.TemporaryDirectory():
-        yield None
+    # Configs and store.sqlite are written relative to cwd; isolate each test so
+    # leftover farmers/partials from other tests cannot leak into submit_payments.
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        previous_cwd = pathlib.Path.cwd()
+        os.chdir(tmp_dir)
+        try:
+            yield None
+        finally:
+            os.chdir(previous_cwd)
 
 
 @pytest.fixture
