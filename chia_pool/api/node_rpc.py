@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pathlib
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Protocol
 
@@ -47,7 +47,7 @@ class GetPuzzleAndSolutionResponse(TypedDict):
 class NodeRPC(Protocol):
     @classmethod
     @asynccontextmanager
-    async def create(cls, root_path: pathlib.Path) -> AsyncIterator[Self]:
+    async def create(cls, root_path: pathlib.Path) -> AsyncGenerator[Self, None]:
         yield cls()
 
     async def get_constants(self) -> GetConstantsResponse: ...

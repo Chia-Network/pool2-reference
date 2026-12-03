@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pathlib
-from collections.abc import AsyncIterator, Callable, Coroutine
+from collections.abc import AsyncGenerator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol, TypedDict, final
@@ -39,7 +39,7 @@ class FarmerRPCError(Exception):
 class TaskServer(Protocol):
     @classmethod
     @asynccontextmanager
-    async def create_pooling_tasks(cls, *, service: Service, root_path: pathlib.Path) -> AsyncIterator[None]:
+    async def create_pooling_tasks(cls, *, service: Service, root_path: pathlib.Path) -> AsyncGenerator[None, None]:
         yield None
 
 
@@ -53,7 +53,7 @@ class RPCServer(Protocol):
         service: Service,
         token_sk: bytes32,
         root_path: pathlib.Path,
-    ) -> AsyncIterator[Self]:
+    ) -> AsyncGenerator[Self, None]:
         yield cls()
 
 
