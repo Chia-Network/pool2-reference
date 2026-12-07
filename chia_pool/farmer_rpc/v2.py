@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import asyncio
-import datetime
+import datetime as dt
 
 from chia.consensus.pot_iterations import calculate_iterations_quality
 from chia.pools.plotnft_drivers import PlotNFTPuzzle, PoolConfig, RewardPuzzle, UserConfig
@@ -61,7 +61,7 @@ async def get_auth(
         authentication_token=create_token(
             token_sk=token_sk.hex(),
             plotnft_id=request.launcher_id,
-            current_time=datetime.datetime.fromtimestamp(current_time, tz=datetime.timezone.utc),
+            current_time=dt.datetime.fromtimestamp(current_time, tz=dt.timezone.utc),
             expires_minutes=uint8(config["authentication_token_timeout"]),
         ),
         expiration=uint64(current_time + config["authentication_token_timeout"] * 60),
@@ -80,7 +80,7 @@ async def get_farmer(
         token_sk=token_sk.hex(),
         token=request.authentication_token_v2,
         plotnft_id=request.launcher_id,
-        current_time=datetime.datetime.fromtimestamp(service.current_time, tz=datetime.timezone.utc),
+        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.timezone.utc),
     ):
         raise FarmerRPCError(
             code=pool_protocol.PoolErrorCode.INVALID_AUTHENTICATION_TOKEN,
@@ -189,7 +189,7 @@ async def put_farmer(
         token_sk=token_sk.hex(),
         token=request.payload.authentication_token_v2,
         plotnft_id=request.payload.launcher_id,
-        current_time=datetime.datetime.fromtimestamp(service.current_time, tz=datetime.timezone.utc),
+        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.timezone.utc),
     ):
         raise FarmerRPCError(
             code=pool_protocol.PoolErrorCode.INVALID_AUTHENTICATION_TOKEN,
@@ -216,7 +216,7 @@ async def put_farmer(
     )
 
 
-async def get_pool_info(  # noqa: RUF029
+async def get_pool_info(  # ruff: ignore[unused-async]
     request: None,
     service: Service,
     config: ServerConfig,
@@ -356,7 +356,7 @@ async def adjust_difficulty(
         )
     )["partials"]
     # If we haven't processed any partials yet, maintain the current (default) difficulty
-    if len(recent_partials) < 2:  # noqa: PLR2004
+    if len(recent_partials) < 2:  # ruff: ignore[magic-value-comparison]
         return current_difficulty
 
     # If we recently updated difficulty, don't update again
@@ -403,7 +403,7 @@ async def post_partial(
         token_sk=token_sk.hex(),
         token=request.authentication_token_v2,
         plotnft_id=request.payload.launcher_id,
-        current_time=datetime.datetime.fromtimestamp(service.current_time, tz=datetime.timezone.utc),
+        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.timezone.utc),
     ):
         raise FarmerRPCError(
             code=pool_protocol.PoolErrorCode.INVALID_AUTHENTICATION_TOKEN,

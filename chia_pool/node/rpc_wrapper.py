@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -30,7 +30,7 @@ class NodeRPC:
 
     @classmethod
     @asynccontextmanager
-    async def create(cls, root_path: Path) -> AsyncIterator[Self]:
+    async def create(cls, root_path: Path) -> AsyncGenerator[Self, None]:
         self = cls()
         config = canonical_load_config(
             root_path=root_path, config_filename=CONFIG_FILE_NAME, schema_validation=ConfigSchema(), config_type=Config

@@ -80,12 +80,12 @@ class V2EndpointResponse(Streamable):
 
 @pytest.mark.anyio
 async def test_rpc_server(server_config: None, root_path: pathlib.Path) -> None:
-    async def v1_handler(  # noqa: RUF029
+    async def v1_handler(  # ruff: ignore[unused-async]
         request: V1EndpointRequest, service: Service, config: Config, token_sk: bytes32
     ) -> V1EndpointResponse:
         return V1EndpointResponse(v1_response=request.v1_argument, token_sk=token_sk)
 
-    async def v2_handler(  # noqa: RUF029
+    async def v2_handler(  # ruff: ignore[unused-async]
         request: V2EndpointRequest, service: Service, config: Config, token_sk: bytes32
     ) -> V2EndpointResponse:
         return V2EndpointResponse(v2_response=request.v2_argument, token_sk=token_sk)
@@ -121,7 +121,7 @@ async def test_rpc_server(server_config: None, root_path: pathlib.Path) -> None:
         aiohttp.ClientSession() as session,
     ):
         # not sure what pyright is on about, this works fine
-        port = farmer_rpc.site._server.sockets[0].getsockname()[1]  # type: ignore  # noqa: PGH003
+        port = farmer_rpc.site._server.sockets[0].getsockname()[1]  # type: ignore  # ruff: ignore[blanket-type-ignore]
         for method in ("GET", "POST"):
             for version_string, response_prefix in (("", "v1"), ("/v1", "v1"), ("/v2", "v2")):
                 request_body = {f"{response_prefix}_argument": version_string}

@@ -4,7 +4,7 @@ import pathlib
 from typing import TYPE_CHECKING
 
 import pytest
-from chia._tests.environments.wallet import WalletStateTransition, WalletTestFramework  # noqa: PLC2701
+from chia._tests.environments.wallet import WalletStateTransition, WalletTestFramework  # ruff: ignore[import-private-name]
 from chia.types.coin_spend import make_spend
 from chia.wallet.conditions import CreateCoin
 from chia_rs import G2Element, Program, SpendBundle
