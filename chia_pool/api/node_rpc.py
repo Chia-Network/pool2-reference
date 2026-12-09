@@ -3,13 +3,13 @@ from __future__ import annotations
 import pathlib
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import Protocol
+from typing import Protocol, Self
 
 from chia.consensus.signage_point import SignagePoint
 from chia_rs import CoinRecord, CoinSpend, ConsensusConstants, EndOfSubSlotBundle
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint32, uint64
-from typing_extensions import Self, TypedDict
+from typing_extensions import TypedDict
 
 
 # Responses

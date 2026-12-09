@@ -3,12 +3,12 @@ from __future__ import annotations
 import contextlib
 from collections.abc import AsyncGenerator
 from pathlib import Path
+from typing import Self
 
 from chia.util.db_wrapper import DBWrapper2
 from chia_rs import G1Element
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint8, uint32, uint64
-from typing_extensions import Self
 
 from chia_pool.api.store import (
     CONFIG_FILE_NAME,

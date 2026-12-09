@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Self
 
 from chia.consensus.default_constants import DEFAULT_CONSTANTS
 from chia.util.bech32m import encode_puzzle_hash
@@ -22,7 +23,6 @@ from chia.wallet.wallet_spend_bundle import WalletSpendBundle
 from chia_rs import ConsensusConstants, SpendBundle
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint16, uint32, uint64
-from typing_extensions import Self
 
 from chia_pool.api.rpc import Config
 from chia_pool.api.wallet_rpc import (

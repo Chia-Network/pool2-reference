@@ -6,14 +6,13 @@ import ssl
 from collections.abc import AsyncGenerator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from types import NoneType
-from typing import Any, get_type_hints
+from typing import Any, Self, get_type_hints
 
 from aiohttp import web
 from chia.protocols.pool_protocol import ErrorResponse, PoolErrorCode
 from chia.util.streamable import Streamable
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint16
-from typing_extensions import Self
 
 from chia_pool.api.server import CONFIG_FILE_NAME, APIEndpointMetadata, Config, FarmerRPCError, VersionString
 from chia_pool.api.service import Service

@@ -61,7 +61,7 @@ async def get_auth(
         authentication_token=create_token(
             token_sk=token_sk.hex(),
             plotnft_id=request.launcher_id,
-            current_time=dt.datetime.fromtimestamp(current_time, tz=dt.timezone.utc),
+            current_time=dt.datetime.fromtimestamp(current_time, tz=dt.UTC),
             expires_minutes=uint8(config["authentication_token_timeout"]),
         ),
         expiration=uint64(current_time + config["authentication_token_timeout"] * 60),
@@ -80,7 +80,7 @@ async def get_farmer(
         token_sk=token_sk.hex(),
         token=request.authentication_token_v2,
         plotnft_id=request.launcher_id,
-        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.timezone.utc),
+        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.UTC),
     ):
         raise FarmerRPCError(
             code=pool_protocol.PoolErrorCode.INVALID_AUTHENTICATION_TOKEN,
@@ -189,7 +189,7 @@ async def put_farmer(
         token_sk=token_sk.hex(),
         token=request.payload.authentication_token_v2,
         plotnft_id=request.payload.launcher_id,
-        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.timezone.utc),
+        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.UTC),
     ):
         raise FarmerRPCError(
             code=pool_protocol.PoolErrorCode.INVALID_AUTHENTICATION_TOKEN,
@@ -403,7 +403,7 @@ async def post_partial(
         token_sk=token_sk.hex(),
         token=request.authentication_token_v2,
         plotnft_id=request.payload.launcher_id,
-        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.timezone.utc),
+        current_time=dt.datetime.fromtimestamp(service.current_time, tz=dt.UTC),
     ):
         raise FarmerRPCError(
             code=pool_protocol.PoolErrorCode.INVALID_AUTHENTICATION_TOKEN,
