@@ -53,8 +53,8 @@ repos:
       - id: check-ast
   - repo: local
     hooks:
-      - id: mypy
-        name: mypy
-        entry: ./activated.py mypy
+      - id: ty
+        name: ty
+        entry: ./activated.py ty check
         language: system
         pass_filenames: false

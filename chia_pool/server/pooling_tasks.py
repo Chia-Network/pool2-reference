@@ -21,10 +21,10 @@ def _create_loop(
     async def looped_func() -> None:
         while True:
             try:
-                logger.info("Triggering task %s", func.__qualname__)
+                logger.info("Triggering task %s", getattr(func, "__qualname__", "unknown"))
                 await func()
             except Exception:
-                logger.exception("Error in %s", func.__qualname__)
+                logger.exception("Error in %s", getattr(func, "__qualname__", "unknown"))
             finally:
                 await sleep(interval)
 

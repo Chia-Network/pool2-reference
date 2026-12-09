@@ -24,9 +24,9 @@ from chia_rs import ConsensusConstants, SpendBundle
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint16, uint32, uint64
 
-from chia_pool.api.rpc import Config
 from chia_pool.api.wallet_rpc import (
     CONFIG_FILE_NAME,
+    Config,
     GetTransactionStatusResponse,
     Payment,
     SendTransactionResponse,
@@ -53,14 +53,16 @@ class WalletRPC:
             self_hostname=self.config["self_hostname"],
             port=uint16(self.config["rpc_port"]),
             root_path=Path(self.config["root_path"]),
-            net_config=self.config["net_config"],
+            net_config=self.config["net_config"],  # ty: ignore[invalid-argument-type]
         ) as client:
             self.client = client
             yield self
 
     @property
     def tx_config(self) -> TXConfig:
-        return TXConfigLoader.from_json_dict(self.config["tx_config"]).autofill(constants=DEFAULT_CONSTANTS)
+        return TXConfigLoader.from_json_dict(
+            self.config["tx_config"],  # ty: ignore[invalid-argument-type]
+        ).autofill(constants=DEFAULT_CONSTANTS)
 
     async def send_transaction(self, *, payments: list[Payment], fee: uint64) -> SendTransactionResponse:
         response = await self.client.create_signed_transactions(

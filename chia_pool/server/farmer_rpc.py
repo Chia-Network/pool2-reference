@@ -32,7 +32,7 @@ def _wrap_http_handler(
     request_class = hints["request"]
 
     async def inner(request: web.Request) -> web.Response:
-        logger.info("Calling endpoint: %s", func.__qualname__)
+        logger.info("Calling endpoint: %s", getattr(func, "__qualname__", "unknown"))
         try:
             if request_class is NoneType:
                 deserialized_request = None
@@ -46,10 +46,10 @@ def _wrap_http_handler(
                 deserialized_request = request_class.from_json_dict(request_json)  # type: ignore[arg-type]
             res_object = await func(deserialized_request, service, config, token_sk)
         except FarmerRPCError as e:
-            logger.error("Error from endpoint %s", func.__qualname__)
+            logger.error("Error from endpoint %s", getattr(func, "__qualname__", "unknown"))
             res_object = ErrorResponse(error_code=uint16(e.code.value), error_message=e.message)
         except Exception as e:
-            logger.exception("Exception from endpoint %s", func.__qualname__)
+            logger.exception("Exception from endpoint %s", getattr(func, "__qualname__", "unknown"))
             if len(e.args) > 0:
                 res_object = ErrorResponse(
                     error_code=uint16(PoolErrorCode.SERVER_EXCEPTION.value), error_message=f"{e.args[0]}"

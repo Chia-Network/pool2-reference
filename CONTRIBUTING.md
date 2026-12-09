@@ -58,7 +58,7 @@ cd pool2-reference
 .\venv\Scripts\Activate.ps1
 ```
 
-The `-d` flag installs development dependencies (pytest, ruff, mypy, pre-commit, etc.).
+The `-d` flag installs development dependencies (pytest, ruff, ty, pre-commit, etc.).
 
 ### Pre-commit
 
@@ -93,7 +93,7 @@ python activated.py -- pre-commit run --all-files
 | Imports            | **No relative imports** — use top-level names (`api`, `service`, `farmer_rpc`, …) as in existing modules under `chia_pool/`                              |
 | Formatting         | **Ruff format** (enforced in pre-commit)                                                                                                                 |
 | Linting            | **Ruff** with a broad rule set; some categories are intentionally ignored (docstrings, many `TRY`/`BLE` rules) — match surrounding code when fixing lint |
-| Types              | **mypy** in strict mode (`mypy.ini`) — new code should type-check cleanly                                                                                |
+| Types              | **ty** (`[tool.ty]` in `pyproject.toml`) — new code should type-check cleanly                                                                            |
 
 ### Package layout
 
@@ -156,7 +156,7 @@ Hooks defined in [`.pre-commit-config.yaml`](.pre-commit-config.yaml):
 | `prettier`      | Format YAML, TOML, Markdown, JSON                                                     |
 | `shfmt`         | Format shell scripts                                                                  |
 | Standard hooks  | YAML syntax, LF line endings, EOF fixer, trailing whitespace, AST check               |
-| `mypy`          | Type-check the tree                                                                   |
+| `ty`            | Type-check the tree                                                                   |
 
 Fix failures before pushing; CI runs the same hooks on Ubuntu, macOS, and Windows across Python 3.11–3.14.
 

@@ -40,7 +40,7 @@ class NodeRPC:
             self_hostname=self.config["self_hostname"],
             port=uint16(self.config["rpc_port"]),
             root_path=Path(self.config["root_path"]),
-            net_config=self.config["net_config"],
+            net_config=self.config["net_config"],  # ty: ignore[invalid-argument-type]
         ) as client:
             self.client = client
             yield self

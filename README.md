@@ -101,7 +101,7 @@ pool2-reference/
 ```bash
 git clone https://github.com/Chia-Network/pool2-reference.git
 cd pool2-reference
-./install.sh -d    # -d installs dev extras (pytest, ruff, mypy, pre-commit)
+./install.sh -d    # -d installs dev extras (pytest, ruff, ty, pre-commit)
 source ./activate  # or: source .venv/bin/activate
 ```
 

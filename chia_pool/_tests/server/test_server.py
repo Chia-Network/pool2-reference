@@ -120,17 +120,16 @@ async def test_rpc_server(server_config: None, root_path: pathlib.Path) -> None:
         ) as farmer_rpc,
         aiohttp.ClientSession() as session,
     ):
-        # not sure what pyright is on about, this works fine
-        port = farmer_rpc.site._server.sockets[0].getsockname()[1]  # type: ignore  # ruff: ignore[blanket-type-ignore]
+        port = farmer_rpc.site._server.sockets[0].getsockname()[1]  # ty: ignore[missing-attribute]
         for method in ("GET", "POST"):
             for version_string, response_prefix in (("", "v1"), ("/v1", "v1"), ("/v2", "v2")):
                 request_body = {f"{response_prefix}_argument": version_string}
-                async with session.request(
-                    method,
-                    f"https://localhost:{port}{version_string}/test_endpoint",
-                    ssl=False,
-                    **({"json": request_body} if method == "POST" else {"params": request_body}),
-                ) as resp:
+                url = f"https://localhost:{port}{version_string}/test_endpoint"
+                if method == "POST":
+                    resp_ctx = session.request(method, url, ssl=False, json=request_body)
+                else:
+                    resp_ctx = session.request(method, url, ssl=False, params=request_body)
+                async with resp_ctx as resp:
                     assert await resp.json() == {
                         f"{response_prefix}_response": version_string,
                         "token_sk": "0x" + bytes32.zeros.hex(),

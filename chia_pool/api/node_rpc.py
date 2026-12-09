@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import pathlib
-from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager
 from typing import Protocol, Self
 
 from chia.consensus.signage_point import SignagePoint
@@ -46,10 +45,7 @@ class GetPuzzleAndSolutionResponse(TypedDict):
 # Stubs
 class NodeRPC(Protocol):
     @classmethod
-    @asynccontextmanager
-    async def create(cls, root_path: pathlib.Path) -> AsyncGenerator[Self, None]:
-        yield cls()
-
+    def create(cls, root_path: pathlib.Path) -> AbstractAsyncContextManager[Self]: ...
     async def get_constants(self) -> GetConstantsResponse: ...
     async def get_blockchain_state(self) -> GetBlockchainStateResponse: ...
     async def get_coin_records_by_puzzle_hashes(

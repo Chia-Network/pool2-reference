@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import pathlib
-from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
 from typing import NotRequired, Protocol, Self
 
@@ -37,10 +36,7 @@ class GetTransactionStatusResponse(TypedDict):
 # Stubs
 class Wallet(Protocol):
     @classmethod
-    @asynccontextmanager
-    async def create(cls, root_path: pathlib.Path) -> AsyncGenerator[Self, None]:
-        yield cls()
-
+    def create(cls, root_path: pathlib.Path) -> AbstractAsyncContextManager[Self]: ...
     async def send_transaction(self, *, payments: list[Payment], fee: uint64) -> SendTransactionResponse: ...
     async def submit_transaction(self, *, spend_bundle: SpendBundle, fee: uint64) -> SubmitTransactionResponse: ...
     async def get_transaction_status(self, *, tx_id: bytes32) -> GetTransactionStatusResponse: ...

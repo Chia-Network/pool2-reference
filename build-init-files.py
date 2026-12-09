@@ -2,7 +2,7 @@
 
 # Create missing `__init__.py` files in the source code folders.
 #
-# They are required by the python interpreter to properly identify modules/packages so that tools like `mypy` or an IDE
+# They are required by the python interpreter to properly identify modules/packages so that tools like `ty` or an IDE
 # can work with their full capabilities.
 #
 # See https://docs.python.org/3/tutorial/modules.html#packages.
