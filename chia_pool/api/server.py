@@ -4,12 +4,11 @@ import pathlib
 from collections.abc import AsyncGenerator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Any, Literal, Protocol, TypedDict, final
+from typing import Any, Literal, Protocol, Self, TypedDict, final
 
 from chia.protocols import pool_protocol
 from chia.util.streamable import Streamable
 from chia_rs.sized_bytes import bytes32
-from typing_extensions import Self
 
 from chia_pool.api.service import Service
 

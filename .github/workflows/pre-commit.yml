@@ -39,10 +39,10 @@ jobs:
           - name: Intel
             matrix: intel
         python:
-          - major_dot_minor: "3.10"
           - major_dot_minor: "3.11"
           - major_dot_minor: "3.12"
           - major_dot_minor: "3.13"
+          - major_dot_minor: "3.14"
         exclude:
           - os:
               matrix: windows

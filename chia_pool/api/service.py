@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import pathlib
-from typing import Protocol, TypedDict
+from typing import Protocol, Self, TypedDict
 
 from chia_rs.sized_ints import uint64
-from typing_extensions import Self
 
 from chia_pool.api.node_rpc import NodeRPC
 from chia_pool.api.store import Store

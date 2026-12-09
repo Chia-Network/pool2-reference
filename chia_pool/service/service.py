@@ -3,13 +3,13 @@ from __future__ import annotations
 import pathlib
 import time
 from dataclasses import replace
+from typing import Self
 
 from chia.pools.plotnft_drivers import PlotNFT, PlotNFTPuzzle, PoolConfig, PoolReward, RewardPuzzle, UserConfig
 from chia.types.blockchain_format.program import Program
 from chia_rs import G2Element, SpendBundle
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint32, uint64
-from typing_extensions import Self
 
 from chia_pool.api.node_rpc import NodeRPC
 from chia_pool.api.service import CONFIG_FILE_NAME, Config
