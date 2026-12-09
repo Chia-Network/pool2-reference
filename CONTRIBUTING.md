@@ -35,7 +35,7 @@ Be respectful and constructive in issues and reviews. For general Chia community
 ### Prerequisites
 
 - Git
-- Python **3.10–3.13**
+- Python **3.11–3.14**
 - On Windows: [Python Launcher](https://docs.python.org/3/using/windows.html#installation-steps) (`py`), Visual C++ Redistributable 2019+, and Git
 
 ### Install
@@ -158,7 +158,7 @@ Hooks defined in [`.pre-commit-config.yaml`](.pre-commit-config.yaml):
 | Standard hooks  | YAML syntax, LF line endings, EOF fixer, trailing whitespace, AST check               |
 | `mypy`          | Type-check the tree                                                                   |
 
-Fix failures before pushing; CI runs the same hooks on Ubuntu, macOS, and Windows across Python 3.10–3.13.
+Fix failures before pushing; CI runs the same hooks on Ubuntu, macOS, and Windows across Python 3.11–3.14.
 
 ---
 

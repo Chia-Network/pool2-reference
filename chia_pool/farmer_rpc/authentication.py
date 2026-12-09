@@ -19,5 +19,5 @@ def create_token(*, token_sk: str, plotnft_id: bytes32, current_time: dt.datetim
 
 def verify_token(*, token_sk: str, token: str, plotnft_id: bytes32, current_time: dt.datetime) -> bool:
     decoded = jwt.decode(token, token_sk, algorithms=["HS256"], options={"verify_exp": False})
-    exp_time = dt.datetime.fromtimestamp(decoded["exp"], tz=dt.timezone.utc)
+    exp_time = dt.datetime.fromtimestamp(decoded["exp"], tz=dt.UTC)
     return bytes32.from_hexstr(decoded["sub"]) == plotnft_id and exp_time >= current_time

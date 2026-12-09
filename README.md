@@ -84,7 +84,7 @@ pool2-reference/
 
 ## Requirements
 
-- **Python** 3.10–3.13 (see `install.sh` / `Install.ps1`)
+- **Python** 3.11–3.14 (see `install.sh` / `Install.ps1`)
 - **Poetry** (installed under `.penv/` by the install scripts)
 - A synced Chia **full node** and **wallet** with RPC enabled (paths and certs configured in pool config)
 - **OpenSSL** and **SQLite** versions checked by the installer

@@ -2,7 +2,7 @@
 name = "chia_pool"
 dynamic = [ "dependencies", ]
 description = "Chia reference pooling implementation"
-requires-python = ">=3.10, <4"
+requires-python = ">=3.11, <4"
 authors = [
     {name="Matt Hauff", email="mhauff@chia.net"}
 ]

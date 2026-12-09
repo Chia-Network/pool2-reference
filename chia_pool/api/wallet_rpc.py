@@ -4,12 +4,12 @@ import pathlib
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Protocol
+from typing import NotRequired, Protocol, Self
 
 from chia_rs import SpendBundle
 from chia_rs.sized_bytes import bytes32
 from chia_rs.sized_ints import uint64
-from typing_extensions import NotRequired, Self, TypedDict
+from typing_extensions import TypedDict
 
 from chia_pool.api.rpc import NetConfig
 
