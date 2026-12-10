@@ -318,7 +318,7 @@ async def check_partial(
         partial.proof_of_space.param(),
         farmer_record["difficulty"],
         partial.sp_hash,
-        height=uint32(blockchain_state["peak"] + 1),
+        height=blockchain_state["previous_transaction_block_height"],
     )
 
     if required_iters >= constants.POOL_SUB_SLOT_ITERS // 64:
