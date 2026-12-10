@@ -73,7 +73,7 @@ def create_config(
     | chia_pool.api.rpc.Config
     | chia_pool.api.service.Config
     | chia_pool.api.server.Config
-    | chia_pool.api.wallet.Config,
+    | chia_pool.api.wallet_rpc.Config,
 ) -> None:
     config_path = config_path.expanduser()
     if not config_path.exists():

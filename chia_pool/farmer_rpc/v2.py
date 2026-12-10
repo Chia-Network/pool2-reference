@@ -294,7 +294,6 @@ async def check_partial(
         assert recent["signage_point"].cc_vdf
         challenge_hash: bytes32 = recent["signage_point"].cc_vdf.challenge
     elif recent["eos"] is not None:
-        assert recent["eos"].challenge_chain
         challenge_hash = recent["eos"].challenge_chain.get_hash()
     else:
         raise RuntimeWarning("semantically impossible: both signage_point and eos are None")  # pragma: no cover
@@ -319,6 +318,7 @@ async def check_partial(
         partial.proof_of_space.param(),
         farmer_record["difficulty"],
         partial.sp_hash,
+        height=blockchain_state["previous_transaction_block_height"],
     )
 
     if required_iters >= constants.POOL_SUB_SLOT_ITERS // 64:
@@ -471,7 +471,7 @@ METADATA = [
     APIEndpointMetadata(
         endpoint_name="pool_info",
         request_type="GET",
-        request=None,
+        request=None,  # ty: ignore[invalid-argument-type]
         response=pool_protocol.GetPoolInfoResponse,
         handler=get_pool_info,
     ),

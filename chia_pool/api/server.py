@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import pathlib
-from collections.abc import AsyncGenerator, Callable, Coroutine
-from contextlib import asynccontextmanager
+from collections.abc import Callable, Coroutine
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
-from typing import Any, Literal, Protocol, Self, TypedDict, final
+from typing import Any, Generic, Literal, Protocol, Self, TypedDict, TypeVar, final
 
 from chia.protocols import pool_protocol
 from chia.util.streamable import Streamable
@@ -14,15 +14,18 @@ from chia_pool.api.service import Service
 
 VersionString = str
 
+_T_Request = TypeVar("_T_Request", bound=Streamable | None)
+_T_Response = TypeVar("_T_Response", bound=Streamable | None)
+
 
 @final
 @dataclass(frozen=True, kw_only=True)
-class APIEndpointMetadata:
+class APIEndpointMetadata(Generic[_T_Request, _T_Response]):
     endpoint_name: str
     request_type: Literal["GET", "PUT", "POST"]
-    request: type[Streamable] | None
-    response: type[Streamable] | None
-    handler: Callable[[Streamable | None, Service, Config, bytes32], Coroutine[Any, Any, Streamable | None]]
+    request: type[_T_Request]
+    response: type[_T_Response]
+    handler: Callable[[_T_Request, Service, Config, bytes32], Coroutine[Any, Any, _T_Response]]
 
 
 class FarmerRPCError(Exception):
@@ -37,23 +40,21 @@ class FarmerRPCError(Exception):
 
 class TaskServer(Protocol):
     @classmethod
-    @asynccontextmanager
-    async def create_pooling_tasks(cls, *, service: Service, root_path: pathlib.Path) -> AsyncGenerator[None, None]:
-        yield None
+    def create_pooling_tasks(
+        cls, *, service: Service, root_path: pathlib.Path
+    ) -> AbstractAsyncContextManager[None]: ...
 
 
 class RPCServer(Protocol):
     @classmethod
-    @asynccontextmanager
-    async def create_rpc(
+    def create_rpc(
         cls,
         *,
         farmer_rpcs: dict[VersionString, list[APIEndpointMetadata]],
         service: Service,
         token_sk: bytes32,
         root_path: pathlib.Path,
-    ) -> AsyncGenerator[Self, None]:
-        yield cls()
+    ) -> AbstractAsyncContextManager[Self]: ...
 
 
 CONFIG_FILE_NAME = "pool_server_config.yaml"
