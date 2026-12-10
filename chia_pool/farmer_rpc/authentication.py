@@ -18,6 +18,8 @@ def create_token(*, token_sk: str, plotnft_id: bytes32, current_time: dt.datetim
 
 
 def verify_token(*, token_sk: str, token: str, plotnft_id: bytes32, current_time: dt.datetime) -> bool:
-    decoded = jwt.decode(token, token_sk, algorithms=["HS256"], options={"verify_exp": False})
+    # We validate against `current_time` ourselves (the pool's clock), rather than letting PyJWT compare `exp` and `iat`
+    # with the system clock. The token is signed by us, so its `iat` is trustworthy.
+    decoded = jwt.decode(token, token_sk, algorithms=["HS256"], options={"verify_exp": False, "verify_iat": False})
     exp_time = dt.datetime.fromtimestamp(decoded["exp"], tz=dt.UTC)
     return bytes32.from_hexstr(decoded["sub"]) == plotnft_id and exp_time >= current_time
