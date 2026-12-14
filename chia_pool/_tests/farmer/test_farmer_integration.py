@@ -126,7 +126,8 @@ async def test_partials_are_accepted_stored_and_confirmed(farming: Farming) -> N
     assert (await service.store.get_partials(launcher_id=plotnft.launcher_id, confirmed=False))["partials"] == []
 
 
-async def test_partials_for_reverted_signage_points_are_dropped(farming: Farming) -> None:
+@pytest.mark.parametrize("evict_from_cache", [False, True], ids=["reverted", "evicted_from_cache"])
+async def test_partials_for_missing_signage_points_are_dropped(farming: Farming, *, evict_from_cache: bool) -> None:
     env, plotnft = farming.env, farming.plotnft
     service = env.service
 
@@ -135,10 +136,17 @@ async def test_partials_for_reverted_signage_points_are_dropped(farming: Farming
         len((await service.store.get_partials(launcher_id=plotnft.launcher_id, confirmed=False))["partials"])
         >= PARTIAL_BATCH
     )
+    sp_hash = signage_point_hash(signage_points[0])
+    before = await service.full_node.get_recent_signage_point(signage_point_hash=sp_hash)
+    assert (before["exists"], before["reverted"]) == (True, False)
 
-    # The full node forgets the signage points (as if a reorg removed them), so the partials can't be confirmed
+    # The full node forgets the signage points, so the partials can't be confirmed. Either like after a reorg that
+    # removed them: the full node keeps them in its cache of recent signage points (that's how it can tell that they
+    # were reverted), but they aren't part of the current chain anymore. Or the cache itself no longer has them.
     for signage_point in signage_points:
-        remove_signage_point(env, signage_point)
+        remove_signage_point(env, signage_point, evict_from_cache=evict_from_cache)
+    response = await service.full_node.get_recent_signage_point(signage_point_hash=sp_hash)
+    assert (response["exists"], response["reverted"]) == (not evict_from_cache, not evict_from_cache)
     env.clock.advance(service.config["partial_confirmation_delay"] + 100)
     await service.confirm_partials()
     assert (await service.store.get_partials(launcher_id=plotnft.launcher_id, confirmed=False))["partials"] == []

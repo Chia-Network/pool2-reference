@@ -235,14 +235,40 @@ async def feed_signage_point(env: PoolFarmerEnvironment, *, age_seconds: int = 0
     return signage_point
 
 
-def remove_signage_point(env: PoolFarmerEnvironment, signage_point: SignagePoint) -> None:
-    """Makes the full node forget a signage point, like a reorg that dropped it would."""
+def remove_signage_point(
+    env: PoolFarmerEnvironment, signage_point: SignagePoint, *, evict_from_cache: bool = False
+) -> None:
+    """
+    Makes the full node forget a signage point, like a reorg that dropped it would: it's no longer part of the current
+    sub slots, but stays in `recent_signage_points` (which is how the full node's `get_recent_signage_point_or_eos`
+    can tell that it was reverted). With `evict_from_cache`, it's also gone from that cache, like it would be after
+    enough newer signage points.
+
+    A reverted signage point belongs to a sub slot that is not on the chain anymore. `get_recent_signage_point_or_eos`
+    works that out by looking for the signage point's reward chain challenge in the blockchain, so the cached copy is
+    given one that no block has. (Fed signage points use the challenge of the current sub slot. The full node would
+    find that in the blockchain and compare iterations with the simulator's blocks, which fails for their degenerate
+    VDF values.)
+    """
     sp_hash = signage_point_hash(signage_point)
     store = env.wallet_envs.full_node.full_node.full_node_store
     for _, signage_points, _ in store.finished_sub_slots:
         for index, candidate in enumerate(signage_points):
             if candidate is not None and signage_point_hash(candidate) == sp_hash:
                 signage_points[index] = None
+    if evict_from_cache:
+        store.recent_signage_points.cache.pop(sp_hash)
+    else:
+        cached = store.recent_signage_points.get(sp_hash)
+        assert cached is not None
+        cached_signage_point, time_received = cached
+        assert cached_signage_point.cc_vdf is not None
+        assert cached_signage_point.rc_vdf is not None
+        rc_vdf = VDFInfo(sp_hash, cached_signage_point.rc_vdf.number_of_iterations, cached_signage_point.rc_vdf.output)
+        reverted = SignagePoint(
+            cached_signage_point.cc_vdf, cached_signage_point.cc_proof, rc_vdf, cached_signage_point.rc_proof
+        )
+        store.recent_signage_points.put(sp_hash, (reverted, time_received))
 
 
 async def feed_signage_points_until_partials(
